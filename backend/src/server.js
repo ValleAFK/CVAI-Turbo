@@ -2,6 +2,8 @@ import http from "http";
 import dotenv from "dotenv";
 import app from "./app.js";
 import { connectDB } from "./config/db.js";
+import authRoutes from "./routes/authRoutes.js";
+app.use("/api/auth", authRoutes);
 
 dotenv.config();
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import api from '../api'; // use your configured axios instance
 
 const Login = ({ setToken }) => {
   const [email, setEmail] = useState('');
@@ -8,11 +8,11 @@ const Login = ({ setToken }) => {
   const onSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post('/api/auth/login', { email, password });
+      const res = await api.post('/auth/login', { email, password }); // ✅ changed axios → api
       setToken(res.data.token);
       localStorage.setItem('token', res.data.token);
     } catch (err) {
-      console.error(err);
+      console.error('Login error:', err.response?.data || err.message);
     }
   };
 
