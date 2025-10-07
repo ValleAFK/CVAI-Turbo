@@ -1,0 +1,12 @@
+# Ignore node modules
+node_modules/
+
+# Environment and local files
+.env
+uploads/
+
+# Logs
+*.log
+
+# Docker files that change locally
+docker-compose.override.yml
